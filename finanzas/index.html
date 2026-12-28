@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Finanzas | John Alex</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="contenedor">
+        <header class="encabezado">
+            <div>
+                <h1>Control de Finanzas</h1>
+                <p>Registra tus ingresos y gastos en tiempo real</p>
+            </div>
+            <a href="../index.html" class="volver">← Volver al portafolio</a>
+        </header>
+
+        <!-- Tarjetas de resumen -->
+        <section class="resumen">
+            <div class="tarjeta-resumen">
+                <span>Balance total</span>
+                <strong id="balance-total">$ 0</strong>
+            </div>
+            <div class="tarjeta-resumen ingreso">
+                <span>Ingresos</span>
+                <strong id="total-ingresos">$ 0</strong>
+            </div>
+            <div class="tarjeta-resumen gasto">
+                <span>Gastos</span>
+                <strong id="total-gastos">$ 0</strong>
+            </div>
+        </section>
+
+        <!-- Formulario para agregar movimiento -->
+        <section class="panel">
+            <h2>Nuevo movimiento</h2>
+            <form id="form-movimiento" class="formulario">
+                <input type="text" id="descripcion" placeholder="Descripción (ej. Pago cliente, Internet)" required>
+                <input type="number" id="monto" placeholder="Monto en COP" min="1" required>
+                <select id="tipo">
+                    <option value="ingreso">Ingreso (+)</option>
+                    <option value="gasto">Gasto (-)</option>
+                </select>
+                <button type="submit">Agregar</button>
+            </form>
+        </section>
+
+        <!-- Filtros y lista de movimientos -->
+        <section class="panel">
+            <div class="cabecera-lista">
+                <h2>Movimientos</h2>
+                <div class="filtros">
+                    <button type="button" class="btn-filtro activo" data-filtro="todos">Todos</button>
+                    <button type="button" class="btn-filtro" data-filtro="ingreso">Ingresos</button>
+                    <button type="button" class="btn-filtro" data-filtro="gasto">Gastos</button>
+                </div>
+            </div>
+            <ul id="lista-movimientos" class="lista"></ul>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
