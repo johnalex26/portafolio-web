@@ -49,3 +49,43 @@ async function obtenerDolar() {
 }
 
 obtenerDolar();
+
+// --- Consumo de API: Repositorios públicos de GitHub ---
+async function obtenerRepositorios() {
+    const contenedorRepos = document.getElementById('lista-repos');
+    if (!contenedorRepos) return;
+
+    try {
+        // 1. Consultamos tus repositorios públicos ordenados por los más recientes
+        const respuesta = await fetch('https://api.github.com/users/johncas82/repos?sort=updated&per_page=6');
+        const repos = await respuesta.json();
+
+        // 2. Limpiamos el mensaje de "Cargando..."
+        contenedorRepos.innerHTML = '';
+
+        // 3. Por cada repositorio, creamos una tarjeta con tu estilo Cyber Slate
+        repos.forEach(function (repo) {
+            const tarjeta = document.createElement('article');
+            tarjeta.className = 'tarjeta-proyecto';
+
+            const lenguaje = repo.language ? repo.language : 'Código';
+            const descripcion = repo.description
+                ? repo.description
+                : 'Proyecto público alojado en GitHub.';
+
+            tarjeta.innerHTML = `
+                <span class="badge-lenguaje">${lenguaje}</span>
+                <h3>${repo.name}</h3>
+                <p>${descripcion}</p>
+                <a href="${repo.html_url}" target="_blank" class="enlace">Ver código en GitHub →</a>
+            `;
+
+            contenedorRepos.appendChild(tarjeta);
+        });
+    } catch (error) {
+        contenedorRepos.innerHTML = '<p style="text-align: center; color: #ef4444;">No se pudieron cargar los repositorios en este momento.</p>';
+        console.error('Error consultando GitHub:', error);
+    }
+}
+
+obtenerRepositorios();
