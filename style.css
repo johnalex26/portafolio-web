@@ -225,6 +225,35 @@ nav a:hover {
     font-size: 0.9rem;
     border-top: 1px solid #1e293b;
 }
+/* Sección de Video */
+.descripcion-seccion {
+    text-align: center;
+    color: #cbd5e1;
+    max-width: 650px;
+    margin: -18px auto 30px; /* Lo acerca al título y lo centra */
+    font-size: 1rem;
+}
+
+.contenedor-video {
+    max-width: 800px;
+    margin: 0 auto;
+    border-radius: 12px;
+    overflow: hidden; /* Recorta las esquinas del video para que queden redondeadas */
+    border: 1px solid #334155;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    aspect-ratio: 16 / 9; /* Truco moderno: mantiene la proporción exacta en PC y celular */
+    background-color: #1e293b;
+}
+
+.contenedor-video iframe,
+.contenedor-video video {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border: none;
+}
+
+
 
 /* Adaptación para celulares */
 @media (max-width: 600px) {
