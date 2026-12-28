@@ -223,6 +223,41 @@ body {
     padding: 16px 0;
 }
 
+/* Barra de progreso visual */
+.panel-progreso {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.cabecera-progreso {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    color: #94a3b8;
+}
+
+.cabecera-progreso strong {
+    color: #f1f5f9;
+}
+
+.barra-fondo {
+    width: 100%;
+    height: 12px;
+    background-color: #0f172a;
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid #334155;
+}
+
+.barra-relleno {
+    width: 0%;
+    height: 100%;
+    background-color: #10b981; /* Verde menta cuando vas bien */
+    border-radius: 999px;
+    transition: width 0.4s ease, background-color 0.4s ease;
+}
+
 @media (max-width: 680px) {
     .formulario {
         grid-template-columns: 1fr;

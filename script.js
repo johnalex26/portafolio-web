@@ -72,10 +72,11 @@ async function obtenerRepositorios() {
             const descripcion = repo.description
                 ? repo.description
                 : 'Proyecto público alojado en GitHub.';
+            const nombreLimpio = repo.name.replace(/[-_]/g, ' ');
 
             tarjeta.innerHTML = `
                 <span class="badge-lenguaje">${lenguaje}</span>
-                <h3>${repo.name}</h3>
+                <h3>${nombreLimpio}</h3>
                 <p>${descripcion}</p>
                 <a href="${repo.html_url}" target="_blank" class="enlace">Ver código en GitHub →</a>
             `;

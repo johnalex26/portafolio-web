@@ -158,7 +158,9 @@ nav a:hover {
     flex-direction: column;
     justify-content: space-between;
     transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    min-width: 0; /* Permite que la tarjeta respete el ancho de su columna */
 }
+
 
 .tarjeta-proyecto:hover {
     transform: translateY(-4px);
@@ -169,6 +171,8 @@ nav a:hover {
 .tarjeta-proyecto h3 {
     color: #f1f5f9;
     margin-bottom: 10px;
+    overflow-wrap: break-word; /* Si una palabra es muy larga, la baja de línea */
+    word-break: break-word;
 }
 
 .tarjeta-proyecto p {
@@ -386,4 +390,6 @@ nav a:hover {
     padding: 3px 10px;
     border-radius: 999px;
     margin-bottom: 12px;
+    width: fit-content;
+    /* ...deja el resto de propiedades igual... */
 }

@@ -7,6 +7,8 @@ const elBalance = document.getElementById('balance-total');
 const elIngresos = document.getElementById('total-ingresos');
 const elGastos = document.getElementById('total-gastos');
 const botonesFiltro = document.querySelectorAll('.btn-filtro');
+const textoPorcentaje = document.getElementById('texto-porcentaje');
+const barraRelleno = document.getElementById('barra-relleno');
 
 // Cargamos movimientos guardados o empezamos con una lista vacía
 let movimientos = JSON.parse(localStorage.getItem('finanzas_john')) || [];
@@ -41,6 +43,25 @@ function renderizar() {
     elIngresos.textContent = formatearCOP(ingresos);
     elGastos.textContent = formatearCOP(gastos);
     elBalance.textContent = formatearCOP(ingresos - gastos);
+
+    // Actualizamos la barra de progreso (gastos vs ingresos)
+let porcentaje = 0;
+if (ingresos > 0) {
+    porcentaje = Math.round((gastos / ingresos) * 100);
+}
+
+textoPorcentaje.textContent = `${porcentaje}% de tus ingresos`;
+// Limitamos el ancho visual al 100% para que no se salga de la barra
+barraRelleno.style.width = `${Math.min(porcentaje, 100)}%`;
+
+// Cambiamos el color según el nivel de gasto
+if (porcentaje >= 90) {
+    barraRelleno.style.backgroundColor = '#f43f5e'; // Rojo (alerta)
+} else if (porcentaje >= 60) {
+    barraRelleno.style.backgroundColor = '#f59e0b'; // Amarillo (precaución)
+} else {
+    barraRelleno.style.backgroundColor = '#10b981'; // Verde (saludable)
+}
 
     // 2. Filtramos según el botón activo
     const filtrados = movimientos.filter(function (mov) {
