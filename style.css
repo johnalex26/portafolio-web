@@ -253,7 +253,63 @@ nav a:hover {
     border: none;
 }
 
+/* Sección de Contacto / Formulario */
+.formulario-contacto {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: #1e293b; /* Misma superficie pizarra de tus tarjetas */
+    padding: 32px;
+    border-radius: 12px;
+    border: 1px solid #334155;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
 
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+}
+
+.campo label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #cbd5e1;
+}
+
+.campo input,
+.campo textarea {
+    width: 100%;
+    padding: 12px 14px;
+    background-color: #0f172a; /* Mismo fondo oscuro de la página */
+    color: #f1f5f9;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder {
+    color: #64748b;
+}
+
+.campo input:focus,
+.campo textarea:focus {
+    outline: none;
+    border-color: #10b981; /* Se ilumina verde menta al escribir */
+}
+
+.boton-enviar {
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+}
 
 /* Adaptación para celulares */
 @media (max-width: 600px) {

@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portafolio | John Alex</title>
+    <title>Portafolio | John Alexander Castiblanco</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <header class="navegacion">
         <div class="contenedor">
-            <h2 class="logo">John Alex</h2>
+            <h2 class="logo">John Castiblanco</h2>
             <nav>
                 <a href="#sobre-mi">Sobre mí</a>
                 <a href="#proyectos">Proyectos</a>
@@ -24,7 +24,7 @@
         <!-- Sección principal (Hero) -->
         <section id="sobre-mi" class="hero contenedor">
             <img src="foto.jpg" alt="Foto de John Alex" class="foto-perfil">
-            <h1>¡Hola! Soy John Alex</h1>
+            <h1>¡Hola! Soy John Alex Castiblanco</h1>
             <p class="subtitulo">Ingeniero de Sistemas | Transformación Digital e IA</p>
             <p class="descripcion">
                 Profesional en Ingeniería de Sistemas y técnico en programación de software. 
@@ -82,13 +82,39 @@
                 <span class="skill">GitHub</span>
                 <span class="skill">Visual Studio Code</span>
                 <span class="skill">Inteligencia Artificial</span>
+                <span class="skill">JavaScript</span>
             </div>
         </section>
     </main>
 
     <footer id="contacto" class="footer">
-        <p>© 2026 John Alex — Construido con HTML y CSS desde cero.</p>
+        <p>© 2026 John Alex Castiblanco — Construido con HTML y CSS desde cero.</p>
     </footer>
+<!-- Sección de Contacto -->
+<section id="contacto" class="seccion contenedor">
+    <h2>Trabajemos juntos</h2>
+    <p class="descripcion-seccion">
+        ¿Tienes un proyecto en mente o buscas apoyo en transformación digital y desarrollo web? Escríbeme y te responderé pronto.
+    </p>
 
+    <form action="https://formspree.io/f/mljnzjlp" method="POST" class="formulario-contacto">
+        <div class="campo">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre o empresa" required>
+        </div>
+
+        <div class="campo">
+            <label for="email">Correo electrónico</label>
+            <input type="email" id="email" name="email" placeholder="tu@correo.com" required>
+        </div>
+
+        <div class="campo">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" rows="5" placeholder="Cuéntame brevemente en qué te puedo ayudar..." required></textarea>
+        </div>
+
+        <button type="submit" class="boton boton-enviar">Enviar mensaje</button>
+    </form>
+</section>
 </body>
 </html>
