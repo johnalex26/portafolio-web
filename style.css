@@ -159,7 +159,11 @@ nav a:hover {
     justify-content: space-between;
     transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
     min-width: 0; /* Permite que la tarjeta respete el ancho de su columna */
+    display: flex;
+    flex-direction: column;
+    gap: 10px
 }
+
 
 
 .tarjeta-proyecto:hover {
@@ -178,8 +182,10 @@ nav a:hover {
 .tarjeta-proyecto p {
     color: #cbd5e1;
     margin-bottom: 20px;
+    }
+.tarjeta-proyecto .enlace {
+    margin-top: auto; /* Alinea todos los enlaces "Ver código →" al mismo nivel abajo */
 }
-
 .enlace {
     color: #10b981;
     text-decoration: none;
