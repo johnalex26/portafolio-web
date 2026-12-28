@@ -10,10 +10,11 @@ html {
 }
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background-color: #0f172a;
-    color: #f1f5f9;
-    line-height: 1.6;
+    background-image: 
+        radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.12), transparent 35%),
+        radial-gradient(circle at 85% 60%, rgba(56, 189, 248, 0.08), transparent 40%);
+    background-attachment: fixed;
 }
 
 .contenedor {
@@ -163,9 +164,6 @@ nav a:hover {
     flex-direction: column;
     gap: 10px
 }
-
-
-
 .tarjeta-proyecto:hover {
     transform: translateY(-4px);
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
@@ -398,4 +396,14 @@ nav a:hover {
     margin-bottom: 12px;
     width: fit-content;
     /* ...deja el resto de propiedades igual... */
+
+.badge-lenguaje, .chip-habilidad {
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chip-habilidad:hover {
+    transform: translateY(-2px);
+    border-color: #10b981;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
+}    
 }
