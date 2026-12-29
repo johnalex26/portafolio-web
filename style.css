@@ -413,4 +413,161 @@ nav a:hover {
     border-color: #10b981;
     box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
 }    
+
+} 
+/* =========================================================
+   NUEVA PALETA DISRUPTIVA: Lapislázuli, Morazul, Morado & Magenta
+   ========================================================= */
+
+:root {
+  --bg-lapislazuli: #080d21;       /* Fondo base profundo */
+  --surface-morazul: rgba(30, 27, 75, 0.55); /* Tarjetas translúcidas */
+  --border-glow: rgba(139, 92, 246, 0.35);
+  --accent-magenta: #ec4899;       /* Acento principal */
+  --accent-morado: #8b5cf6;        /* Acento secundario */
+  --accent-lapiz: #2563eb;         /* Brillo lapislázuli */
+  --texto-claro: #f8fafc;
+  --texto-suave: #cbd5e1;
+}
+
+/* Fondo ambiental con auroras contemporáneas */
+body {
+  background-color: var(--bg-lapislazuli);
+  background-image:
+    radial-gradient(circle at 12% 15%, rgba(236, 72, 153, 0.18), transparent 38%),
+    radial-gradient(circle at 85% 20%, rgba(37, 99, 235, 0.22), transparent 40%),
+    radial-gradient(circle at 50% 85%, rgba(139, 92, 246, 0.18), transparent 45%);
+  background-attachment: fixed;
+  color: var(--texto-claro);
+}
+
+/* Degradado de marca para títulos o subtítulos clave */
+.hero h1,
+.seccion h2 {
+  background: linear-gradient(90deg, #f8fafc 0%, #c084fc 55%, #ec4899 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Tarjetas de proyecto con estilo Glassmorphism y hover disruptivo */
+.tarjeta-proyecto {
+  background: var(--surface-morazul);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-glow);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tarjeta-proyecto:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent-magenta);
+  box-shadow: 0 12px 32px -8px rgba(236, 72, 153, 0.35),
+              0 0 20px -4px rgba(139, 92, 246, 0.25);
+}
+
+/* Enlaces internos de las tarjetas */
+.tarjeta-proyecto .enlace {
+  color: #f472b6; /* Magenta luminoso */
+  font-weight: 600;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.tarjeta-proyecto .enlace:hover {
+  color: #38bdf8;
+}
+
+/* Botón principal (ej. Ver mi GitHub) */
+.btn-primario,
+.hero .btn-principal {
+  background: linear-gradient(135deg, var(--accent-magenta) 0%, var(--accent-morado) 55%, var(--accent-lapiz) 100%);
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 6px 20px -4px rgba(236, 72, 153, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primario:hover,
+.hero .btn-principal:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px -4px rgba(139, 92, 246, 0.6);
+}
+
+.navegacion {
+  background-color: rgba(11, 17, 32, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(139, 92, 246, 0.25);
+}
+
+/* =========================================================
+   PULIDO FINAL: Coherencia Oscura Disruptiva + Grid 2x2
+   ========================================================= */
+
+/* Nombre / logo en la barra superior con degradado */
+.navegacion .logo,
+.navegacion a:first-child {
+  background: linear-gradient(90deg, #f472b6, #a855f7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+}
+
+/* Borde de la foto de perfil con glow morado-magenta */
+.hero img {
+  border: 3px solid #ec4899;
+  box-shadow: 0 0 24px rgba(236, 72, 153, 0.35),
+              0 0 12px rgba(139, 92, 246, 0.3);
+}
+
+/* Subtítulo de especialidades */
+.hero .subtitulo,
+.hero h3 {
+  color: #c084fc;
+}
+
+/* Botones del Hero unificados con la nueva paleta */
+.hero .btn-primario,
+.hero a[href*="github"] {
+  background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 55%, #2563eb 100%);
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 6px 20px -4px rgba(236, 72, 153, 0.45);
+}
+
+.hero .btn-secundario,
+.hero a[href*="contacto"],
+.hero a[href*="mailto"] {
+  border: 1px solid #8b5cf6;
+  color: #f8fafc;
+  background: rgba(139, 92, 246, 0.1);
+}
+
+.hero .btn-secundario:hover,
+.hero a[href*="contacto"]:hover,
+.hero a[href*="mailto"]:hover {
+  background: rgba(236, 72, 153, 0.18);
+  border-color: #ec4899;
+}
+
+/* Cuadrícula simétrica 2x2 para las 4 tarjetas en escritorio */
+.grid-proyectos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 768px) {
+  .grid-proyectos {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Solo el círculo de la foto, sin el cuadro blanco */
+.hero img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #ec4899;
+  box-shadow: 0 0 28px rgba(236, 72, 153, 0.45),
+              0 0 16px rgba(139, 92, 246, 0.35);
 }
