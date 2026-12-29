@@ -34,7 +34,7 @@ body {
 }
 
 .volver {
-    color: #10b981;
+    color: #ec4899;
     text-decoration: none;
     font-weight: 600;
 }
@@ -51,7 +51,7 @@ body {
 }
 
 .tarjeta-resumen {
-    background-color: #1e293b;
+    background-color: rgba(30, 27, 75, 0.55);
     border: 1px solid #334155;
     border-radius: 12px;
     padding: 20px;
@@ -70,7 +70,7 @@ body {
 }
 
 .tarjeta-resumen.ingreso strong {
-    color: #10b981;
+    color: #ec4899;
 }
 
 .tarjeta-resumen.gasto strong {
@@ -79,7 +79,7 @@ body {
 
 /* Paneles */
 .panel {
-    background-color: #1e293b;
+    background-color: rgba(30, 27, 75, 0.55);
     border: 1px solid #334155;
     border-radius: 12px;
     padding: 20px;
@@ -108,7 +108,7 @@ body {
 
 .formulario button {
     padding: 10px 18px;
-    background-color: #10b981;
+    background-color: #ec4899;
     color: #0f172a;
     border: none;
     border-radius: 8px;
@@ -150,9 +150,9 @@ body {
 }
 
 .btn-filtro.activo {
-    background-color: #10b981;
+    background-color: #ec4899;
     color: #0f172a;
-    border-color: #10b981;
+    border-color: #ec4899;
     font-weight: 600;
 }
 
@@ -169,7 +169,7 @@ body {
     align-items: center;
     background-color: #0f172a;
     border: 1px solid #334155;
-    border-left: 4px solid #10b981;
+    border-left: 4px solid #ec4899;
     padding: 12px 14px;
     border-radius: 8px;
     gap: 12px;
@@ -196,7 +196,7 @@ body {
 }
 
 .item-monto.ingreso {
-    color: #10b981;
+    color: #ec4899;
     font-weight: 700;
 }
 
@@ -253,7 +253,7 @@ body {
 .barra-relleno {
     width: 0%;
     height: 100%;
-    background-color: #10b981; /* Verde menta cuando vas bien */
+    background-color: #ec4899; /* Verde menta cuando vas bien */
     border-radius: 999px;
     transition: width 0.4s ease, background-color 0.4s ease;
 }

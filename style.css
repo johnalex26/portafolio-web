@@ -667,3 +667,46 @@ body {
   color: #38bdf8;
   transform: translateX(6px);
 }
+
+/* =========================================================
+   FORMULARIO DE CONTACTO: Unificación Disruptiva
+   ========================================================= */
+
+#contacto form,
+.formulario-contacto {
+  background: rgba(30, 27, 75, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  border-radius: 16px;
+}
+
+#contacto input,
+#contacto textarea {
+  background: rgba(8, 13, 33, 0.75);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  color: #f8fafc;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+#contacto input:focus,
+#contacto textarea:focus {
+  outline: none;
+  border-color: #ec4899;
+  box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.2);
+}
+
+#contacto button[type="submit"],
+.btn-enviar {
+  background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 55%, #2563eb 100%);
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 6px 20px -4px rgba(236, 72, 153, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#contacto button[type="submit"]:hover,
+.btn-enviar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px -4px rgba(139, 92, 246, 0.6);
+}
