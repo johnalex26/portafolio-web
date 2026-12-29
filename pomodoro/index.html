@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pomodoro TI | John Castiblanco</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- React, ReactDOM y Babel vía CDN (cero instalaciones) -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <!-- Aquí va nuestro código React (JSX) -->
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    const MODOS = {
+      enfoque: { label: 'Enfoque TI', minutos: 25, color: '#10b981' },
+      corto: { label: 'Descanso Corto', minutos: 5, color: '#38bdf8' },
+      largo: { label: 'Descanso Largo', minutos: 15, color: '#a855f7' },
+    };
+
+    function App() {
+      const [modo, setModo] = useState('enfoque');
+      const [segundosRestantes, setSegundosRestantes] = useState(MODOS.enfoque.minutos * 60);
+      const [activo, setActivo] = useState(false);
+      const [tarea, setTarea] = useState('');
+      const [sesiones, setSesiones] = useState(() => {
+        return Number(localStorage.getItem('pomodoro_sesiones_ti')) || 0;
+      });
+
+      useEffect(() => {
+        localStorage.setItem('pomodoro_sesiones_ti', sesiones);
+      }, [sesiones]);
+
+      useEffect(() => {
+        if (!activo) return;
+
+        const intervalo = setInterval(() => {
+          setSegundosRestantes((prev) => {
+            if (prev <= 1) {
+              clearInterval(intervalo);
+              setActivo(false);
+              if (modo === 'enfoque') setSesiones((s) => s + 1);
+              return 0;
+            }
+            return prev - 1;
+          });
+        }, 1000);
+
+        return () => clearInterval(intervalo);
+      }, [activo, modo]);
+
+      const cambiarModo = (nuevoModo) => {
+        setActivo(false);
+        setModo(nuevoModo);
+        setSegundosRestantes(MODOS[nuevoModo].minutos * 60);
+      };
+
+      const reiniciar = () => {
+        setActivo(false);
+        setSegundosRestantes(MODOS[modo].minutos * 60);
+      };
+
+      const minutos = String(Math.floor(segundosRestantes / 60)).padStart(2, '0');
+      const segundos = String(segundosRestantes % 60).padStart(2, '0');
+      const totalSegundos = MODOS[modo].minutos * 60;
+      const progreso = ((totalSegundos - segundosRestantes) / totalSegundos) * 100;
+
+      return (
+        <main className="contenedor">
+          <a href="../" className="volver">← Volver al portafolio</a>
+
+          <header className="header">
+            <h1>Pomodoro TI <span className="badge-react">React</span></h1>
+            <p>Gestión de enfoque para desarrollo, debugging y tareas técnicas</p>
+          </header>
+
+          <section className="tarjeta">
+            <div className="modos">
+              {Object.entries(MODOS).map(([clave, info]) => (
+                <button
+                  key={clave}
+                  className={modo === clave ? 'btn-modo activo' : 'btn-modo'}
+                  onClick={() => cambiarModo(clave)}
+                  style={modo === clave ? { borderColor: info.color, color: info.color } : {}}
+                >
+                  {info.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="reloj" style={{ color: MODOS[modo].color }}>
+              {minutos}:{segundos}
+            </div>
+
+            <div className="barra-fondo">
+              <div
+                className="barra-relleno"
+                style={{ width: `${progreso}%`, backgroundColor: MODOS[modo].color }}
+              />
+            </div>
+
+            <div className="controles">
+              <button
+                className="btn-principal"
+                style={{ backgroundColor: MODOS[modo].color }}
+                onClick={() => setActivo(!activo)}
+              >
+                {activo ? 'Pausar' : 'Iniciar'}
+              </button>
+              <button className="btn-secundario" onClick={reiniciar}>
+                Reiniciar
+              </button>
+            </div>
+
+            <input
+              type="text"
+              className="input-tarea"
+              placeholder="¿En qué tarea de TI trabajas? (ej. API, bug, documentación...)"
+              value={tarea}
+              onChange={(e) => setTarea(e.target.value)}
+            />
+
+            <div className="stats">
+              <span>Sesiones completadas hoy: <strong>{sesiones}</strong></span>
+              <button className="btn-reset-stats" onClick={() => setSesiones(0)}>
+                Limpiar
+              </button>
+            </div>
+          </section>
+        </main>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
