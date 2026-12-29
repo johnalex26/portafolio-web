@@ -263,3 +263,29 @@ body {
         grid-template-columns: 1fr;
     }
 }
+body {
+  background-color: #080d21;
+  background-image:
+    radial-gradient(circle at 12% 15%, rgba(236, 72, 153, 0.18), transparent 38%),
+    radial-gradient(circle at 85% 20%, rgba(37, 99, 235, 0.22), transparent 40%),
+    radial-gradient(circle at 50% 85%, rgba(139, 92, 246, 0.18), transparent 45%);
+  background-attachment: fixed;
+  color: #f8fafc;
+}
+
+.tarjeta,
+.tarjeta-resumen,
+.tarjeta-seccion {
+  background: rgba(30, 27, 75, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.tarjeta:hover,
+.tarjeta-resumen:hover,
+.tarjeta-seccion:hover {
+  border-color: rgba(236, 72, 153, 0.6);
+  box-shadow: 0 12px 28px -8px rgba(236, 72, 153, 0.28);
+}

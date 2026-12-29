@@ -571,3 +571,99 @@ body {
   box-shadow: 0 0 28px rgba(236, 72, 153, 0.45),
               0 0 16px rgba(139, 92, 246, 0.35);
 }
+
+/* Atmósfera sutil en movimiento (sin distraer ni afectar lectura) */
+body {
+  background-size: 160% 160%;
+  animation: auroraSuave 18s ease-in-out infinite alternate;
+}
+
+@keyframes auroraSuave {
+  0% {
+    background-position: 0% 20%;
+  }
+  100% {
+    background-position: 100% 80%;
+  }
+}
+
+/* Micro-interacción: la flecha de los enlaces se desliza al hacer hover */
+.tarjeta-proyecto .enlace {
+  display: inline-block;
+  transition: color 0.2s ease, transform 0.25s ease;
+}
+
+.tarjeta-proyecto:hover .enlace {
+  transform: translateX(6px);
+}
+
+/* Accesibilidad: respeta si el usuario tiene desactivadas las animaciones en su PC */
+@media (prefers-reduced-motion: reduce) {
+  body {
+    animation: none;
+  }
+}
+
+/* =========================================================
+   INTERACCIONES AVANZADAS: Tarjetas de Proyecto
+   ========================================================= */
+
+.tarjeta-proyecto {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.3s ease,
+              box-shadow 0.3s ease,
+              background-color 0.3s ease;
+}
+
+/* Línea luminosa superior que aparece al hacer hover */
+.tarjeta-proyecto::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #ec4899, #8b5cf6, #2563eb);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tarjeta-proyecto:hover {
+  transform: translateY(-6px);
+  background: rgba(30, 27, 75, 0.78);
+  border-color: rgba(236, 72, 153, 0.65);
+  box-shadow: 0 16px 36px -10px rgba(236, 72, 153, 0.32),
+              0 0 24px -6px rgba(139, 92, 246, 0.25);
+}
+
+.tarjeta-proyecto:hover::before {
+  transform: scaleX(1);
+}
+
+/* Título reacciona suavemente */
+.tarjeta-proyecto h3 {
+  transition: color 0.25s ease;
+}
+
+.tarjeta-proyecto:hover h3 {
+  color: #f472b6;
+}
+
+/* Enlace con deslizamiento fluido */
+.tarjeta-proyecto .enlace {
+  display: inline-block;
+  margin-top: 14px;
+  width: fit-content;
+  transition: color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tarjeta-proyecto:hover .enlace {
+  color: #38bdf8;
+  transform: translateX(6px);
+}

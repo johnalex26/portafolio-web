@@ -178,3 +178,65 @@ body {
 .btn-reset-stats:hover {
   color: #f87171;
 }
+/* =========================================================
+   REBRANDING DISRUPTIVO: Pomodoro TI
+   ========================================================= */
+body {
+  background-color: #080d21;
+  background-image:
+    radial-gradient(circle at 12% 15%, rgba(236, 72, 153, 0.18), transparent 38%),
+    radial-gradient(circle at 85% 20%, rgba(37, 99, 235, 0.22), transparent 40%),
+    radial-gradient(circle at 50% 85%, rgba(139, 92, 246, 0.18), transparent 45%);
+  background-attachment: fixed;
+  color: #f8fafc;
+}
+
+.volver:hover {
+  color: #f472b6;
+}
+
+.header h1 {
+  background: linear-gradient(90deg, #f8fafc 0%, #c084fc 55%, #ec4899 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.badge-react {
+  background: rgba(236, 72, 153, 0.15);
+  color: #f472b6;
+  border-color: rgba(236, 72, 153, 0.4);
+  -webkit-text-fill-color: #f472b6;
+}
+
+.tarjeta {
+  background: rgba(30, 27, 75, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.tarjeta:hover {
+  border-color: rgba(236, 72, 153, 0.6);
+  box-shadow: 0 16px 36px -10px rgba(236, 72, 153, 0.28),
+              0 0 24px -6px rgba(139, 92, 246, 0.25);
+}
+
+.btn-modo,
+.btn-secundario,
+.input-tarea {
+  background: rgba(8, 13, 33, 0.75);
+  border-color: rgba(139, 92, 246, 0.3);
+}
+
+.btn-principal {
+  background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 55%, #2563eb 100%) !important;
+  color: #ffffff;
+  box-shadow: 0 6px 20px -4px rgba(236, 72, 153, 0.45);
+}
+
+.stats strong {
+  color: #f472b6;
+}
